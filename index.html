@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terrace Builders: The Banaue Rice Terraces</title>
+<meta name="claude:search" content="An educational mini-game about the Banaue Rice Terraces in the Philippines. Players work through seven stages: location, rock types, weathering, erosion, deposition, timescale and human influence, using quizzes and small simulations. Earthy green and brown look; similar to a geography learning quiz.">
+<style>
+:root{--bg:#f4f1e6;--card:#fff;--tx:#23301f;--mu:#5b6a55;--ac:#3f8a3a;--ac2:#c98a2b;--bad:#b8412f;--bd:#d9d3bf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1e271b;--tx:#eef2e8;--mu:#a3b39b;--ac:#6cc266;--ac2:#e0a94f;--bad:#e8806d;--bd:#34412f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a12;--card:#1e271b;--tx:#eef2e8;--mu:#a3b39b;--ac:#6cc266;--ac2:#e0a94f;--bad:#e8806d;--bd:#34412f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:12px 16px 8px;max-width:640px;margin:auto}
+h1{font-size:19px;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.track{flex:1;height:10px;background:var(--bd);border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--ac);transition:width .4s}
+#pts{font-weight:700;color:var(--ac2)}
+main{max-width:640px;margin:auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:14px 0 8px;font-size:17px}
+.fact{background:var(--bg);border-left:4px solid var(--ac);padding:10px 12px;border-radius:8px;margin:8px 0;color:var(--tx)}
+.mu{color:var(--mu);font-size:14px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+.opt.ok{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.opt.no{border-color:var(--bad);opacity:.6}
+.go{margin-top:12px;padding:11px 18px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700}
+.go:disabled{opacity:.4}
+.fb{min-height:22px;margin:6px 0}
+canvas,svg{width:100%;height:auto;display:block;border-radius:10px;background:#bfe0f0}
+.layer{padding:14px;margin:4px 0;border-radius:8px;color:#fff;cursor:pointer;font-weight:600;border:2px solid transparent}
+.layer:hover{border-color:#fff}
+label{display:flex;gap:8px;align-items:center;margin:8px 0}
+input[type=range]{flex:1}
+.meter{height:16px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0}
+#hm{height:100%;width:20%;background:var(--ac);transition:width .3s}
+.tog{display:block;width:100%;text-align:left;margin:5px 0;padding:10px 12px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+.tog.on{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 20%,var(--card))}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid var(--bd);padding:6px 4px;vertical-align:top}
+</style></head><body>
+<header><h1>🌾 Terrace Builders: Banaue Rice Terraces</h1>
+<div class="top"><div class="track"><div id="bar"></div></div><div id="pts">⭐ 0</div></div></header>
+<main><div class="card" id="main"></div></main>
+<script>
+const $=s=>document.querySelector(s);let i=0,score=0;
+const upd=()=>$('#pts').textContent='⭐ '+score;
+function go(){$('#bar').style.width=(i/7*100)+'%';upd();ST[i]($('#main'));scrollTo(0,0)}
+function nextBtn(el){const b=document.createElement('button');b.className='go';b.textContent=i<6?'Next stage →':'See my result →';b.onclick=()=>{i++;go()};el.append(b)}
+function quiz(el,html,qs,after){
+ el.innerHTML=html+'<div class="qq"></div>';const box=el.querySelector('.qq');let k=0;
+ const ask=()=>{if(k>=qs.length){(after||nextBtn)(box);return}
+  const q=qs[k];let bad=0;
+  box.innerHTML='<h3>'+q.q+'</h3>'+q.o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o+'</button>').join('')+'<p class="fb"></p>';
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,fb=box.querySelector('.fb');
+   if(j==q.a){if(!bad){score+=10;upd()}b.classList.add('ok');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    fb.textContent='✅ '+q.e;const c=document.createElement('button');c.className='go';c.textContent='Continue';c.onclick=()=>{k++;ask()};box.append(c)}
+   else{bad=1;b.classList.add('no');b.disabled=true;fb.textContent='Not quite, try again.'}})};
+ ask()}
+
+const ST=[
+// 1 LOCATION
+el=>quiz(el,`<h2>📍 Stage 1: Where are we?</h2>
+<div class="fact">The Banaue Rice Terraces carve the steep mountainsides around Banaue, <b>Ifugao province</b>, in the <b>Cordillera mountains of northern Luzon</b>, Philippines. Stone and mud walls form giant stairways of flooded rice fields (<i>payew</i>), often at around 1,000–1,500 m above sea level. Banaue’s clusters, such as Batad and Bangaan, belong to the UNESCO-listed Rice Terraces of the Philippine Cordilleras (1995).</div>`,
+[{q:'Which province are the Banaue Terraces in?',o:['Ifugao','Palawan','Batanes','Cebu'],a:0,e:'Ifugao, home of the Ifugao people who built them.'},
+ {q:'Which landscape are they carved into?',o:['A coastal plain','A desert dune field','Steep tropical mountain slopes','A flat river delta'],a:2,e:'They climb steep Cordillera mountain slopes.'}]),
+// 2 ROCKS
+el=>{quiz(el,`<h2>🪨 Stage 2: What’s underneath?</h2><p class="mu">Tap each layer to dig in.</p>
+<div class="layer" style="background:#7a4e2b" data-t="Topsoil: clay-rich soil made from weathered rock plus organic matter. Farmers puddle it so it holds water.">Topsoil</div>
+<div class="layer" style="background:#9a7b4f" data-t="Weathered rock (saprolite): rock rotted in place by warm, wet conditions, with pieces of the bedrock still visible.">Weathered rock</div>
+<div class="layer" style="background:#5d5a66" data-t="Bedrock: the Cordillera is mostly volcanic rock (like andesite) and metamorphic rock (like schist), with some sedimentary layers, all lifted up by tectonic forces. Limestone is not the main rock here.">Bedrock</div>
+<div class="fact" id="inf">Tap a layer…</div>`,
+[{q:'Which rock is NOT the main bedrock here?',o:['Volcanic rock','Metamorphic rock','Limestone','All of these are main'],a:2,e:'Volcanic and metamorphic rocks dominate. Limestone is not the main rock of the terraces.'},
+ {q:'Why can rice grow in this soil?',o:['It’s pure sand','Weathering turned rock into clay-rich soil','It’s made of ice','It’s bare rock'],a:1,e:'Weathered rock becomes clay-rich soil that holds water and nutrients.'}]);
+ el.querySelectorAll('.layer').forEach(l=>l.onclick=()=>$('#inf').textContent=l.dataset.t)},
+// 3 WEATHERING
+el=>quiz(el,`<h2>🌧️ Stage 3: Weathering</h2>
+<div class="fact">Weathering breaks rock down <b>without moving it far</b>. Banaue’s warm, rainy climate favors <b>chemical</b> weathering, which makes deep clay soils.</div>`,
+[{q:'Hot days and cool nights make rock expand and contract until it cracks.',o:['Physical','Chemical','Biological'],a:0,e:'Physical weathering breaks rock mechanically.'},
+ {q:'Slightly acidic rain turns feldspar minerals into clay.',o:['Physical','Chemical','Biological'],a:1,e:'Chemical weathering changes the minerals themselves.'},
+ {q:'Tree roots wedge into cracks and split rock apart.',o:['Physical','Chemical','Biological'],a:2,e:'Living things, like roots, are biological agents.'},
+ {q:'Lichens and microbes release acids that dissolve rock surfaces.',o:['Physical','Chemical','Biological'],a:2,e:'Biological again, with a chemical effect.'}]),
+// 4 EROSION
+el=>{const ran={};
+ el.innerHTML=`<h2>💧 Stage 4: Erosion</h2>
+<div class="fact">Erosion <b>moves</b> weathered material. On these slopes the main movers are <b>water</b> (runoff and streams) and <b>gravity</b> (soil creep, landslides). <b>Wind</b> matters little here, and <b>waves</b> only work on coasts, not on this inland mountain.</div>
+<p class="mu">Run a storm on the bare slope, then again with terraces.</p>
+<canvas id="cv" width="320" height="190"></canvas>
+<label>Rainfall <input id="rn" type="range" min="1" max="10" value="6"></label>
+<label><input id="tr" type="checkbox"> Terrace walls</label>
+<button class="go" id="st">☔ Start storm</button><p class="fb" id="ls"></p><div id="sub"></div>`;
+ const c=$('#cv'),x=c.getContext('2d');
+ const sy=(px,t)=>t?30+Math.floor(px/64)*64*.45:30+px*.45;
+ function draw(P,t,rain){x.fillStyle='#bfe0f0';x.fillRect(0,0,320,190);x.fillStyle=t?'#6a9a46':'#7a4e2b';x.beginPath();x.moveTo(0,190);
+  for(let px=0;px<=320;px+=2)x.lineTo(px,sy(px,t));x.lineTo(320,190);x.fill();
+  x.fillStyle='#4a2f1a';P.forEach(p=>x.fillRect(p.x,p.y-3,3,3));
+  x.strokeStyle='#4f86b8';for(let k=0;k<rain*3;k++){const a=Math.random()*320,b=Math.random()*60;x.beginPath();x.moveTo(a,b);x.lineTo(a-3,b+8);x.stroke()}}
+ draw([],0,0);let busy=0;
+ $('#st').onclick=()=>{if(busy)return;busy=1;const t=$('#tr').checked,r=+$('#rn').value;let P=[],lost=0,tot=0,f=0;
+  const iv=setInterval(()=>{f++;
+   if(f<110)for(let k=0;k<r*.5;k++){const px=Math.random()*290;P.push({x:px,y:sy(px,t)});tot++}
+   P.forEach(p=>{if(p.s)return;const ox=p.x;p.x+=1.6;if(t&&Math.floor(p.x/64)>Math.floor(ox/64)&&Math.random()<.93){p.s=1}
+    p.y=sy(p.x,t);if(p.x>=318){p.s=1;lost++;p.x=-9}});
+   draw(P.filter(p=>p.x>0),t,r);
+   if(f>150){clearInterval(iv);busy=0;const pc=Math.round(lost/tot*100);ran[t?'t':'n']=1;
+    $('#ls').textContent=(t?'With terraces':'Bare slope')+': '+pc+'% of loosened soil washed away.';
+    if(ran.t&&ran.n&&!$('#sub').innerHTML)quiz($('#sub'),'',[{q:'What moves most soil on Banaue’s slopes?',o:['Waves','Wind','Running water and gravity','Glaciers'],a:2,e:'Rain runoff and gravity do the work.'},{q:'How do terrace walls help?',o:['They slow runoff and trap soil','They stop it from raining','They make rock softer','They add wind'],a:0,e:'Flat steps slow water so soil settles instead of escaping.'}])}},30)};
+},
+// 5 DEPOSITION
+el=>{let n=0;
+ el.innerHTML=`<h2>🏞️ Stage 5: Deposition</h2>
+<div class="fact">When flowing water slows, it drops the sediment it carries. On terraces, <b>silt and clay settle on the flat fields</b>, building a thick, fertile soil bed. Material that does escape settles in valley floors and rivers below.</div>
+<svg id="sv" viewBox="0 0 320 150"></svg><p class="fb" id="sl"></p>
+<button class="go" id="rb">☔ Rainy season</button><div id="sub"></div>`;
+ const R=()=>{let s='';for(let k=0;k<4;k++){const y=30+k*28,h=n*3;s+=`<rect x="${k*70}" y="${y}" width="75" height="${150-y}" fill="#7a6a58"/><rect x="${k*70}" y="${y-h}" width="64" height="${h}" fill="#8d5f33"/><rect x="${k*70}" y="${y-h-3}" width="64" height="3" fill="#4f86b8"/>`}
+  $('#sv').innerHTML=s;$('#sl').textContent='Silt layer on each terrace: '+(n*2)+' mm'};R();
+ $('#rb').onclick=()=>{if(n<6){n++;R()}if(n==4&&!$('#sub').innerHTML)quiz($('#sub'),'',[{q:'Why does silt settle on terrace floors?',o:['Water slows down on flat ground','Wind blows it there','Waves carry it up','Rock melts'],a:0,e:'Slow water can’t carry its load, so sediment drops out.'}])}},
+// 6 TIMESCALE
+el=>{const T=[['Millions of years ago','Tectonic forces and volcanism build and lift the Cordillera rocks.'],['Hundreds of thousands to millions of years','Weathering and erosion slowly carve valleys and make deep clay soils.'],['Thousands of years','Ifugao communities settle the highlands. Traditional estimates say the terraces are ~2,000 years old, while some research suggests the current system grew over the last few hundred.'],['Today','Each season farmers repair walls and fields. Terraces last only if kept up.']];
+ const seen=new Set();
+ el.innerHTML=`<h2>⏳ Stage 6: Timescale</h2><p class="mu">Slide through time to see each step.</p><input type="range" id="tl" min="0" max="3" value="0" style="width:100%"><div class="fact" id="tt"></div><div id="sub"></div>`;
+ const S=()=>{const v=+$('#tl').value;seen.add(v);$('#tt').innerHTML='<b>'+T[v][0]+'</b><br>'+T[v][1];
+  if(seen.size==4&&!$('#sub').innerHTML)quiz($('#sub'),'',[{q:'Which step took the longest?',o:['Building the walls','Forming and lifting the rock','Planting rice','Repairing a wall'],a:1,e:'Rock formation and uplift took millions of years.'}])};
+ $('#tl').oninput=S;S()},
+// 7 HUMAN
+el=>{const A=[['🧱 Hand-built stone and mud walls',1],['🌲 Protect the forest above (<i>muyong</i>) to hold water',1],['🚰 Channel mountain streams to flood each field',1],['🤝 Share repair work as a community',1],['🪓 Cut the forest for timber',-1],['🏚️ Abandon the fields',-1],['🌀 Leave landslide damage unrepaired',-1]];
+ let on=new Set(),paid=0;
+ el.innerHTML=`<h2>🧑‍🌾 Stage 7: Humans</h2><div class="fact">The terraces are not purely natural. People reshape the slope, steer water and maintain the walls. Build a plan that keeps the terraces healthy (80%+).</div><div id="ls"></div><div class="meter"><div id="hm"></div></div><p class="fb" id="hf"></p><div id="sub"></div>`;
+ A.forEach((a,k)=>{const b=document.createElement('button');b.className='tog';b.innerHTML=a[0];b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on');H()};$('#ls').append(b)});
+ const H=()=>{let h=20;on.forEach(k=>h+=A[k][1]>0?20:-25);h=Math.max(0,Math.min(100,h));$('#hm').style.width=h+'%';$('#hm').style.background=h>=80?'var(--ac)':'var(--bad)';
+  $('#hf').textContent='Terrace health: '+h+'%';
+  if(h>=80&&!$('#sub').innerHTML){score+=20;upd();$('#hf').textContent+=' ✅ A sustainable plan!';nextBtn($('#sub'))}};H()},
+// RESULT
+el=>{$('#bar').style.width='100%';const p=Math.round(score/130*100);
+ el.innerHTML=`<h2>🏆 Terrace Master!</h2><p>You scored <b>${score}/130</b> (${p}%) — ${p>=85?'Terrace Master 🌾':p>=60?'Skilled Farmer 🌱':'Keep exploring ⛰️'}</p>
+<table><tr><td><b>Location</b></td><td>Banaue, Ifugao, Cordillera, Luzon, Philippines</td></tr>
+<tr><td><b>Rocks</b></td><td>Volcanic and metamorphic (some sedimentary); clay soils on top</td></tr>
+<tr><td><b>Weathering</b></td><td>Physical, chemical (dominant in warm rain) and biological</td></tr>
+<tr><td><b>Erosion</b></td><td>Water and gravity; wind minor; waves not applicable</td></tr>
+<tr><td><b>Deposition</b></td><td>Silt settles on flat terrace floors and valley bottoms</td></tr>
+<tr><td><b>Timescale</b></td><td>Rocks: millions of years. Terraces: centuries to ~2,000 years</td></tr>
+<tr><td><b>Humans</b></td><td>Walls, irrigation, forest care and constant repair</td></tr></table>
+<button class="go" onclick="i=0;score=0;go()">Play again</button>`}];
+go();
+</script></body></html>
